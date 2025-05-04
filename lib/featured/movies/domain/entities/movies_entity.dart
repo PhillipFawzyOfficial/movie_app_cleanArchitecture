@@ -2,7 +2,7 @@ class MoviesEntity {
   final int id;
   final String title;
   final String backdropPath;
-  final List genreIds;
+  final List<int> genreIds;
   final String overview;
   final double voteAverage;
 
