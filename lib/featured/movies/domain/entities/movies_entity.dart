@@ -1,4 +1,4 @@
-class HomeEntity {
+class MoviesEntity {
   final int id;
   final String title;
   final String backdropPath;
@@ -6,7 +6,7 @@ class HomeEntity {
   final String overview;
   final double voteAverage;
 
-  const HomeEntity({
+  const MoviesEntity({
     required this.id,
     required this.title,
     required this.backdropPath,
