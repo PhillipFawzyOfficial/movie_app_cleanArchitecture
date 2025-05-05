@@ -1,7 +1,7 @@
 import 'package:movie_app/featured/movies/domain/entities/movies_entity.dart';
 
 class MoviesModel extends MoviesEntity {
-  MoviesModel({
+  const MoviesModel({
     required super.id,
     required super.title,
     required super.backdropPath,

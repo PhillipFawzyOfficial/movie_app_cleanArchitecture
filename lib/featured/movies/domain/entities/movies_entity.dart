@@ -1,4 +1,6 @@
-class MoviesEntity {
+import 'package:equatable/equatable.dart';
+
+class MoviesEntity extends Equatable {
   final int id;
   final String title;
   final String backdropPath;
@@ -14,4 +16,14 @@ class MoviesEntity {
     required this.overview,
     required this.voteAverage,
   });
+
+  @override
+  List<Object?> get props => [
+    id,
+    title,
+    backdropPath,
+    genreIds,
+    overview,
+    voteAverage,
+  ];
 }
