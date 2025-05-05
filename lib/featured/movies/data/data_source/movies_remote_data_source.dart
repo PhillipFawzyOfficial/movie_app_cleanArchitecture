@@ -16,14 +16,10 @@ class MoviesRemoteDataSourceImpl implements MoviesRemoteDataSource {
     Response respons = await Dio().get(
       '${AppConstant.baseUrl}/movie/now_playing?api_key=${AppConstant.apiKey}',
     );
-    if (respons.statusCode == 200) {
-      List<dynamic> data = respons.data["results"];
-      List<MoviesModel> movies =
-          data.map((e) => MoviesModel.fromJson(e)).toList();
-      return movies;
-    } else {
-      return respons.data["status_message"];
-    }
+    List<dynamic> data = respons.data["results"];
+    List<MoviesModel> movies =
+        data.map((e) => MoviesModel.fromJson(e)).toList();
+    return movies;
   }
 
   @override
@@ -31,14 +27,11 @@ class MoviesRemoteDataSourceImpl implements MoviesRemoteDataSource {
     Response respons = await Dio().get(
       '${AppConstant.baseUrl}/movie/popular?api_key=${AppConstant.apiKey}',
     );
-    if (respons.statusCode == 200) {
-      List<dynamic> data = respons.data["results"];
-      List<MoviesModel> movies =
-          data.map((e) => MoviesModel.fromJson(e)).toList();
-      return movies;
-    } else {
-      return respons.data["status_message"];
-    }
+
+    List<dynamic> data = respons.data["results"];
+    List<MoviesModel> movies =
+        data.map((e) => MoviesModel.fromJson(e)).toList();
+    return movies;
   }
 
   @override
@@ -46,13 +39,10 @@ class MoviesRemoteDataSourceImpl implements MoviesRemoteDataSource {
     Response respons = await Dio().get(
       '${AppConstant.baseUrl}/movie/top_rated?api_key=${AppConstant.apiKey}',
     );
-    if (respons.statusCode == 200) {
-      List<dynamic> data = respons.data["results"];
-      List<MoviesModel> movies =
-          data.map((e) => MoviesModel.fromJson(e)).toList();
-      return movies;
-    } else {
-      return respons.data["status_message"];
-    }
+
+    List<dynamic> data = respons.data["results"];
+    List<MoviesModel> movies =
+        data.map((e) => MoviesModel.fromJson(e)).toList();
+    return movies;
   }
 }
