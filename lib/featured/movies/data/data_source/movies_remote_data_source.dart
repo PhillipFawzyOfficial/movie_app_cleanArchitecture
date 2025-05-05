@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:movie_app/core/app_constant.dart';
+import 'package:movie_app/core/network.dart/api_constant.dart';
 import 'package:movie_app/featured/movies/data/models/movies_model.dart';
 
 abstract class MoviesRemoteDataSource {
@@ -13,9 +13,7 @@ abstract class MoviesRemoteDataSource {
 class MoviesRemoteDataSourceImpl implements MoviesRemoteDataSource {
   @override
   Future<List<MoviesModel>> getPlayingNow() async {
-    Response respons = await Dio().get(
-      '${AppConstant.baseUrl}/movie/now_playing?api_key=${AppConstant.apiKey}',
-    );
+    Response respons = await Dio().get(ApiConstant.playingNow);
     List<dynamic> data = respons.data["results"];
     List<MoviesModel> movies =
         data.map((e) => MoviesModel.fromJson(e)).toList();
@@ -24,9 +22,7 @@ class MoviesRemoteDataSourceImpl implements MoviesRemoteDataSource {
 
   @override
   Future<List<MoviesModel>> getPopularListView() async {
-    Response respons = await Dio().get(
-      '${AppConstant.baseUrl}/movie/popular?api_key=${AppConstant.apiKey}',
-    );
+    Response respons = await Dio().get(ApiConstant.popularListView);
 
     List<dynamic> data = respons.data["results"];
     List<MoviesModel> movies =
@@ -36,9 +32,7 @@ class MoviesRemoteDataSourceImpl implements MoviesRemoteDataSource {
 
   @override
   Future<List<MoviesModel>> getTopRatingListView() async {
-    Response respons = await Dio().get(
-      '${AppConstant.baseUrl}/movie/top_rated?api_key=${AppConstant.apiKey}',
-    );
+    Response respons = await Dio().get(ApiConstant.topRatingListView);
 
     List<dynamic> data = respons.data["results"];
     List<MoviesModel> movies =

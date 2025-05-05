@@ -4,7 +4,7 @@ class MoviesEntity {
   final String backdropPath;
   final List<int> genreIds;
   final String overview;
-  final double voteAverage;
+  final num voteAverage;
 
   const MoviesEntity({
     required this.id,
