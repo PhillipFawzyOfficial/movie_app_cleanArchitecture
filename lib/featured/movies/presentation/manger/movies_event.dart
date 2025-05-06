@@ -6,8 +6,8 @@ abstract class MoviesEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class GetPlayingNow extends MoviesEvent {}
+class GetPlayingNowEvent extends MoviesEvent {}
 
-class GetpopularListView extends MoviesEvent {}
+class GetpopularListViewEvent extends MoviesEvent {}
 
-class GetTopRatingListView extends MoviesEvent {}
+class GetTopRatingListViewEvent extends MoviesEvent {}
