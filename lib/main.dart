@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/featured/movies/presentation/view/movies_home.dart';
 
 void main() {
   runApp(const MoviesApp());
+  ServiceLocator().init();
 }
 
 class MoviesApp extends StatelessWidget {
