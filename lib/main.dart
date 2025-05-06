@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/featured/movies/presentation/view/movies_screen.dart';
 

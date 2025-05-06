@@ -3,22 +3,23 @@ import 'package:movie_app/featured/movies/data/data_source/movies_remote_data_so
 import 'package:movie_app/featured/movies/data/repo/movies_repo_impl.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_playing_now_use_case.dart';
 
-final getIt = GetIt.instance;
+final sl = GetIt.instance;
 
 class ServiceLocator {
   void init() {
     //* Use Case
-    getIt.registerLazySingleton(
-      () => GetPlayingNowUseCase(moviesRepo: getIt()),
+    sl.registerLazySingleton(
+      () => GetPlayingNowUseCase(moviesRepo: sl<MoviesRepoImpl>()),
     );
 
     //* Repo
-    getIt.registerLazySingleton<MoviesRepoImpl>(
-      () => MoviesRepoImpl(moviesRemoteDataSource: getIt()),
+    sl.registerLazySingleton<MoviesRepoImpl>(
+      () =>
+          MoviesRepoImpl(moviesRemoteDataSource: sl<MoviesRemoteDataSource>()),
     );
 
     //* Data Source
-    getIt.registerLazySingleton<MoviesRemoteDataSource>(
+    sl.registerLazySingleton<MoviesRemoteDataSource>(
       () => MoviesRemoteDataSourceImpl(),
     );
   }
