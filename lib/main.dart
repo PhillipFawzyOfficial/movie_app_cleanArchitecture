@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/core/services/service_locator.dart';
-import 'package:movie_app/featured/movies/presentation/view/movies_home.dart';
+import 'package:movie_app/featured/movies/presentation/view/movies_screen.dart';
 
 void main() {
   runApp(const MoviesApp());
@@ -12,6 +12,7 @@ class MoviesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(home: MoviesHome());
+    ThemeData.dark();
+    return const MaterialApp(home: MainMoviesScreen());
   }
 }

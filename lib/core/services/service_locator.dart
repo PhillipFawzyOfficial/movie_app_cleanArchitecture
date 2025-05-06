@@ -9,14 +9,12 @@ class ServiceLocator {
   void init() {
     //* Use Case
     getIt.registerLazySingleton(
-      () => GetPlayingNowUseCase(moviesRepo: getIt<MoviesRepoImpl>()),
+      () => GetPlayingNowUseCase(moviesRepo: getIt()),
     );
 
     //* Repo
     getIt.registerLazySingleton<MoviesRepoImpl>(
-      () => MoviesRepoImpl(
-        moviesRemoteDataSource: getIt<MoviesRemoteDataSource>(),
-      ),
+      () => MoviesRepoImpl(moviesRemoteDataSource: getIt()),
     );
 
     //* Data Source
