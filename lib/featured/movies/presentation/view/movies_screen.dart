@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_playing_now_cubit/get_playing_now_cubit.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_popular_list_view_cubit/get_popular_list_view_cubit.dart';
+import 'package:movie_app/featured/movies/presentation/manger/get_top_rating_list_view_cubit/get_top_rating_list_view_cubit.dart';
 import 'package:movie_app/featured/movies/presentation/view/widgets/now_playing_wiget.dart';
 import 'package:movie_app/featured/movies/presentation/view/widgets/popular_widget.dart';
 import 'package:movie_app/featured/movies/presentation/view/widgets/top_rating_widget.dart';
@@ -20,6 +21,11 @@ class MainMoviesScreen extends StatelessWidget {
         BlocProvider(
           create:
               (context) => GetPopularListViewCubit(sl())..getPopularListView(),
+        ),
+        BlocProvider(
+          create:
+              (context) =>
+                  GetTopRatingListViewCubit(sl())..getTopratingListView(),
         ),
       ],
       child: Scaffold(

@@ -2,7 +2,6 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movie_app/core/dummy.dart';
 import 'package:movie_app/core/network.dart/api_constant.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_popular_list_view_cubit/get_popular_list_view_cubit.dart';
 import 'package:shimmer/shimmer.dart';
