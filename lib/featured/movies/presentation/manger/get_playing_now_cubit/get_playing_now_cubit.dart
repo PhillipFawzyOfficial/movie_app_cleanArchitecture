@@ -7,19 +7,19 @@ import 'package:movie_app/featured/movies/domain/use_case/get_playing_now_use_ca
 part 'get_playing_now_state.dart';
 
 class GetPlayingNowCubit extends Cubit<GetPlayingNowState> {
-  GetPlayingNowCubit(this.getPlayingNowUseCase) : super(MoviesInitial());
+  GetPlayingNowCubit(this.getPlayingNowUseCase) : super(PlayNowMoviesInitial());
 
   final GetPlayingNowUseCase getPlayingNowUseCase;
 
   getPlayingNow() async {
-    emit(MoviesLoading());
+    emit(PlayNowMoviesLoading());
     final resutl = await getPlayingNowUseCase.excute();
     resutl.fold(
       (failure) {
-        emit(MoviesFailure(errMesage: failure.errorMessage));
+        emit(PlayNowMoviesFailure(errMesage: failure.errorMessage));
       },
       (movies) {
-        emit(MoviesSuccess(movies: movies));
+        emit(PlayNowMoviesSuccess(movies: movies));
       },
     );
   }

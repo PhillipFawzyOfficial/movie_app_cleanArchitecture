@@ -3,9 +3,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movie_app/core/dummy.dart';
 import 'package:movie_app/core/network.dart/api_constant.dart';
-import 'package:movie_app/featured/movies/presentation/manger/cubit/get_playing_now_cubit.dart';
+import 'package:movie_app/featured/movies/presentation/manger/get_playing_now_cubit/get_playing_now_cubit.dart';
 
 class NowPlayingWiget extends StatelessWidget {
   const NowPlayingWiget({super.key});
@@ -14,12 +13,12 @@ class NowPlayingWiget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<GetPlayingNowCubit, GetPlayingNowState>(
       builder: (context, state) {
-        if (state is MoviesLoading) {
+        if (state is PlayNowMoviesLoading) {
           return SizedBox(
             height: 400.0,
             child: Center(child: CircularProgressIndicator()),
           );
-        } else if (state is MoviesSuccess) {
+        } else if (state is PlayNowMoviesSuccess) {
           return FadeIn(
             duration: const Duration(milliseconds: 500),
             child: CarouselSlider(
@@ -101,7 +100,7 @@ class NowPlayingWiget extends StatelessWidget {
                   }).toList(),
             ),
           );
-        } else if (state is MoviesFailure) {
+        } else if (state is PlayNowMoviesFailure) {
           return SizedBox(
             height: 400.0,
             child: Center(child: Text(state.errMesage)),

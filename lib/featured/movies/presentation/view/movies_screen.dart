@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/services/service_locator.dart';
-import 'package:movie_app/featured/movies/presentation/manger/cubit/get_playing_now_cubit.dart';
+import 'package:movie_app/featured/movies/presentation/manger/get_playing_now_cubit/get_playing_now_cubit.dart';
+import 'package:movie_app/featured/movies/presentation/manger/get_popular_list_view_cubit/get_popular_list_view_cubit.dart';
 import 'package:movie_app/featured/movies/presentation/view/widgets/now_playing_wiget.dart';
 import 'package:movie_app/featured/movies/presentation/view/widgets/popular_widget.dart';
 import 'package:movie_app/featured/movies/presentation/view/widgets/top_rating_widget.dart';
@@ -11,8 +12,16 @@ class MainMoviesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => GetPlayingNowCubit(sl())..getPlayingNow(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => GetPlayingNowCubit(sl())..getPlayingNow(),
+        ),
+        BlocProvider(
+          create:
+              (context) => GetPopularListViewCubit(sl())..getPopularListView(),
+        ),
+      ],
       child: Scaffold(
         body: SingleChildScrollView(
           key: const Key('movieScrollView'),
