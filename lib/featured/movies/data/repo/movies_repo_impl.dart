@@ -2,8 +2,10 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:movie_app/core/error/failure.dart';
 import 'package:movie_app/featured/movies/data/data_source/movies_remote_data_source.dart';
+import 'package:movie_app/featured/movies/domain/entities/movies_detail_entity.dart';
 import 'package:movie_app/featured/movies/domain/entities/movies_entity.dart';
 import 'package:movie_app/featured/movies/domain/repo/movies_repo.dart';
+import 'package:movie_app/featured/movies/domain/use_case/get_movie_details_use_case.dart';
 
 class MoviesRepoImpl implements MoviesRepo {
   final MoviesRemoteDataSource moviesRemoteDataSource;
@@ -41,6 +43,22 @@ class MoviesRepoImpl implements MoviesRepo {
   @override
   Future<Either<Failure, List<MoviesEntity>>> getTopRatingListView() async {
     final result = await moviesRemoteDataSource.getTopRatingListView();
+    try {
+      return Right(result);
+    } catch (e) {
+      if (e is DioException) {
+        return Left(ServerFailure.fromDioError(e));
+      } else {
+        return Left(ServerFailure(e.toString()));
+      }
+    }
+  }
+
+  @override
+  Future<Either<Failure, MoviesDetailEntity>> getMovieDedails(
+    GetMovieDetailsParam param,
+  ) async {
+    final result = await moviesRemoteDataSource.getMoviesDetails(param);
     try {
       return Right(result);
     } catch (e) {

@@ -6,15 +6,16 @@ import 'package:movie_app/featured/movies/domain/entities/movies_detail_entity.d
 import 'package:movie_app/featured/movies/domain/repo/movies_repo.dart';
 
 class GetMovieDetailsUseCase
-    extends BaseUseCase<List<MoviesDetailEntity>, GetMovieDetailsParam> {
+    extends BaseUseCase<MoviesDetailEntity, GetMovieDetailsParam> {
   final MoviesRepo moviesRepo;
 
   GetMovieDetailsUseCase({required this.moviesRepo});
+
   @override
-  Future<Either<Failure, List<MoviesDetailEntity>>> call(
+  Future<Either<Failure, MoviesDetailEntity>> call(
     GetMovieDetailsParam param,
   ) async {
-    return await moviesRepo.getMovieDedails();
+    return await moviesRepo.getMovieDedails(param);
   }
 }
 

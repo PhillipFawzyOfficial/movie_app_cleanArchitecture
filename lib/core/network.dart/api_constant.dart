@@ -8,6 +8,8 @@ class ApiConstance {
       '${ApiConstance.baseUrl}/movie/popular?api_key=${ApiConstance.apiKey}';
   static const topRatingListView =
       '${ApiConstance.baseUrl}/movie/top_rated?api_key=${ApiConstance.apiKey}';
+  static movieDetails(int movieId) =>
+      '${ApiConstance.baseUrl}/movie/$movieId?api_key=${ApiConstance.apiKey}';
 
   static const String baseImageUrl = 'https://image.tmdb.org/t/p/w500';
 
