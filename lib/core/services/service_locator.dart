@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:movie_app/featured/movies/data/data_source/movies_remote_data_source.dart';
 import 'package:movie_app/featured/movies/data/repo/movies_repo_impl.dart';
+import 'package:movie_app/featured/movies/domain/use_case/get_movie_details_use_case.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_playing_now_use_case.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_popular_list_view_use_case.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_top_rating_list_view_use_case.dart';
@@ -18,6 +19,9 @@ class ServiceLocator {
     );
     sl.registerLazySingleton(
       () => GetTopRatingListViewUseCase(moviesRepo: sl<MoviesRepoImpl>()),
+    );
+    sl.registerLazySingleton(
+      () => GetMovieDetailsUseCase(moviesRepo: sl<MoviesRepoImpl>()),
     );
 
     //* Repo
