@@ -8,4 +8,6 @@ abstract class MoviesRepo {
   Future<Either<Failure, List<MoviesEntity>>> getPopularListView();
 
   Future<Either<Failure, List<MoviesEntity>>> getTopRatingListView();
+
+  Future<Either<Failure, List<MoviesEntity>>> getMovieDedails();
 }
