@@ -13,7 +13,7 @@ class GetPlayingNowCubit extends Cubit<GetPlayingNowState> {
 
   getPlayingNow() async {
     emit(PlayNowMoviesLoading());
-    final resutl = await getPlayingNowUseCase.excute();
+    final resutl = await getPlayingNowUseCase();
     resutl.fold(
       (failure) {
         emit(PlayNowMoviesFailure(errMesage: failure.errorMessage));

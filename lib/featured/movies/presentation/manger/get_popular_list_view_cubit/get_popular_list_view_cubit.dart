@@ -13,7 +13,7 @@ class GetPopularListViewCubit extends Cubit<GetPopularListViewState> {
 
   getPopularListView() async {
     emit(GetPopularListViewLoading());
-    final resutl = await getPopularListViewUseCase.excute();
+    final resutl = await getPopularListViewUseCase();
     resutl.fold(
       (failure) {
         emit(GetPopularListViewFailure(errMessage: failure.errorMessage));

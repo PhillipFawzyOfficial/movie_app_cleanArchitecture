@@ -12,7 +12,7 @@ class GetTopRatingListViewCubit extends Cubit<GetTopRatingListViewState> {
   final GetTopRatingListViewUseCase getTopRatingListViewUseCase;
   getTopratingListView() async {
     emit(GetTopRatingListViewLoading());
-    final result = await getTopRatingListViewUseCase.excute();
+    final result = await getTopRatingListViewUseCase();
 
     result.fold(
       (failure) {
