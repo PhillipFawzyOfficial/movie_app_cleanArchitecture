@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie_app/core/use_case/base_use_case.dart';
 import 'package:movie_app/featured/movies/domain/entities/movies_entity.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_top_rating_list_view_use_case.dart';
 
@@ -12,7 +13,7 @@ class GetTopRatingListViewCubit extends Cubit<GetTopRatingListViewState> {
   final GetTopRatingListViewUseCase getTopRatingListViewUseCase;
   getTopratingListView() async {
     emit(GetTopRatingListViewLoading());
-    final result = await getTopRatingListViewUseCase();
+    final result = await getTopRatingListViewUseCase(NoParam());
 
     result.fold(
       (failure) {

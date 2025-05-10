@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movie_app/core/use_case/base_use_case.dart';
 import 'package:movie_app/featured/movies/domain/entities/movies_entity.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_popular_list_view_use_case.dart';
 
@@ -13,7 +14,7 @@ class GetPopularListViewCubit extends Cubit<GetPopularListViewState> {
 
   getPopularListView() async {
     emit(GetPopularListViewLoading());
-    final resutl = await getPopularListViewUseCase();
+    final resutl = await getPopularListViewUseCase(NoParam());
     resutl.fold(
       (failure) {
         emit(GetPopularListViewFailure(errMessage: failure.errorMessage));
