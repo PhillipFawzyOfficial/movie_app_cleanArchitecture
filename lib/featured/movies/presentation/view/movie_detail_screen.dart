@@ -1,10 +1,14 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/network.dart/api_constant.dart';
+import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/featured/movies/domain/entities/genres.dart';
 import 'package:movie_app/featured/movies/domain/entities/movies_detail_entity.dart';
 import 'package:movie_app/featured/movies/domain/entities/recammendation_entity.dart';
+import 'package:movie_app/featured/movies/presentation/manger/get_movie_details_cubit/get_movie_details_cubit.dart';
+import 'package:movie_app/featured/movies/presentation/manger/get_recommendation_cubit/get_recommendation_cubit.dart';
 import 'package:movie_app/featured/movies/presentation/view/dummy.dart';
 
 import 'package:shimmer/shimmer.dart';
@@ -16,10 +20,17 @@ class MovieDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: MovieDetailContent(
-        movie: movieDetailDummy,
-        recommendations: recommendationDummy,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => GetMovieDetailsCubit(sl())),
+        BlocProvider(create: (context) => GetRecammendationCubit(sl())),
+      ],
+
+      child: Scaffold(
+        body: MovieDetailContent(
+          movie: movieDetailDummy,
+          recommendations: recommendationDummy,
+        ),
       ),
     );
   }
