@@ -5,8 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/network.dart/api_constant.dart';
 import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/featured/movies/domain/entities/genres.dart';
-import 'package:movie_app/featured/movies/domain/entities/movies_detail_entity.dart';
 import 'package:movie_app/featured/movies/domain/entities/recammendation_entity.dart';
+import 'package:movie_app/featured/movies/domain/use_case/get_movie_details_use_case.dart';
+import 'package:movie_app/featured/movies/domain/use_case/get_recammendation_use_case.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_movie_details_cubit/get_movie_details_cubit.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_recommendation_cubit/get_recommendation_cubit.dart';
 import 'package:movie_app/featured/movies/presentation/view/dummy.dart';
@@ -22,191 +23,222 @@ class MovieDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => GetMovieDetailsCubit(sl())),
-        BlocProvider(create: (context) => GetRecammendationCubit(sl())),
+        BlocProvider(
+          create:
+              (context) =>
+                  GetMovieDetailsCubit(sl())
+                    ..getMovieDetails(GetMovieDetailsParam(moviesId: id)),
+        ),
+        BlocProvider(
+          create:
+              (context) =>
+                  GetRecammendationCubit(sl())
+                    ..getRecammendation(GetRecammendationParam(moviesId: id)),
+        ),
       ],
 
       child: Scaffold(
-        body: MovieDetailContent(
-          movie: movieDetailDummy,
-          recommendations: recommendationDummy,
-        ),
+        body: MovieDetailContent(id: id, recommendations: recommendationDummy),
       ),
     );
   }
 }
 
 class MovieDetailContent extends StatelessWidget {
-  final MoviesDetailEntity movie;
+  final int id;
   final List<RecammendationEntity> recommendations;
 
   const MovieDetailContent({
     super.key,
-    required this.movie,
+    required this.id,
     required this.recommendations,
   });
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      key: const Key('movieDetailScrollView'),
-      slivers: [
-        SliverAppBar(
-          pinned: true,
-          expandedHeight: 250.0,
-          flexibleSpace: FlexibleSpaceBar(
-            background: FadeIn(
-              duration: const Duration(milliseconds: 500),
-              child: ShaderMask(
-                shaderCallback: (rect) {
-                  return const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.black,
-                      Colors.black,
-                      Colors.transparent,
-                    ],
-                    stops: [0.0, 0.5, 1.0, 1.0],
-                  ).createShader(
-                    Rect.fromLTRB(0.0, 0.0, rect.width, rect.height),
-                  );
-                },
-                blendMode: BlendMode.dstIn,
-                child: CachedNetworkImage(
-                  width: MediaQuery.of(context).size.width,
-                  imageUrl: ApiConstance.imageUrl(movie.backdropPath),
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: FadeInUp(
-            from: 20,
-            duration: const Duration(milliseconds: 500),
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    movie.title,
-                    style: TextStyle(
-                      fontSize: 23,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
+    return BlocBuilder<GetMovieDetailsCubit, GetMovieDetailsState>(
+      builder: (context, state) {
+        if (state is GetMovieDetailsLoading) {
+          return SizedBox(
+            height: 400.0,
+            child: Center(child: CircularProgressIndicator()),
+          );
+        } else if (state is GetMovieDetailsSuccess) {
+          return CustomScrollView(
+            key: const Key('movieDetailScrollView'),
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                expandedHeight: 250.0,
+                flexibleSpace: FlexibleSpaceBar(
+                  background: FadeIn(
+                    duration: const Duration(milliseconds: 500),
+                    child: ShaderMask(
+                      shaderCallback: (rect) {
+                        return const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.black,
+                            Colors.black,
+                            Colors.transparent,
+                          ],
+                          stops: [0.0, 0.5, 1.0, 1.0],
+                        ).createShader(
+                          Rect.fromLTRB(0.0, 0.0, rect.width, rect.height),
+                        );
+                      },
+                      blendMode: BlendMode.dstIn,
+                      child: CachedNetworkImage(
+                        width: MediaQuery.of(context).size.width,
+                        imageUrl: ApiConstance.imageUrl(
+                          state.moviesDetail.backdropPath,
+                        ),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 8.0),
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 2.0,
-                          horizontal: 8.0,
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: FadeInUp(
+                  from: 20,
+                  duration: const Duration(milliseconds: 500),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          state.moviesDetail.title,
+                          style: TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.2,
+                          ),
                         ),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[800],
-                          borderRadius: BorderRadius.circular(4.0),
+                        const SizedBox(height: 8.0),
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 2.0,
+                                horizontal: 8.0,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.grey[800],
+                                borderRadius: BorderRadius.circular(4.0),
+                              ),
+                              child: Text(
+                                state.moviesDetail.releaseDate.split('-')[0],
+                                style: const TextStyle(
+                                  fontSize: 16.0,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 16.0),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star,
+                                  color: Colors.amber,
+                                  size: 20.0,
+                                ),
+                                const SizedBox(width: 4.0),
+                                Text(
+                                  (state.moviesDetail.voteAverage / 2)
+                                      .toStringAsFixed(1),
+                                  style: const TextStyle(
+                                    fontSize: 16.0,
+                                    fontWeight: FontWeight.w500,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                                const SizedBox(width: 4.0),
+                                Text(
+                                  '(${state.moviesDetail.voteAverage})',
+                                  style: const TextStyle(
+                                    fontSize: 1.0,
+                                    fontWeight: FontWeight.w500,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(width: 16.0),
+                            Text(
+                              _showDuration(state.moviesDetail.runtime),
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 16.0,
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                          ],
                         ),
-                        child: Text(
-                          movie.releaseDate.split('-')[0],
+                        const SizedBox(height: 20.0),
+                        Text(
+                          state.moviesDetail.overview,
                           style: const TextStyle(
-                            fontSize: 16.0,
+                            fontSize: 14.0,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                        const SizedBox(height: 8.0),
+                        Text(
+                          'Genres: ${_showGenres(state.moviesDetail.genres)}',
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12.0,
                             fontWeight: FontWeight.w500,
+                            letterSpacing: 1.2,
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 16.0),
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.star,
-                            color: Colors.amber,
-                            size: 20.0,
-                          ),
-                          const SizedBox(width: 4.0),
-                          Text(
-                            (movie.voteAverage / 2).toStringAsFixed(1),
-                            style: const TextStyle(
-                              fontSize: 16.0,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                          const SizedBox(width: 4.0),
-                          Text(
-                            '(${movie.voteAverage})',
-                            style: const TextStyle(
-                              fontSize: 1.0,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 16.0),
-                      Text(
-                        _showDuration(movie.runtime),
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 16.0,
-                          fontWeight: FontWeight.w500,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20.0),
-                  Text(
-                    movie.overview,
-                    style: const TextStyle(
-                      fontSize: 14.0,
-                      fontWeight: FontWeight.w400,
-                      letterSpacing: 1.2,
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 8.0),
-                  Text(
-                    'Genres: ${_showGenres(movie.genres)}',
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12.0,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 24.0),
-          sliver: SliverToBoxAdapter(
-            child: FadeInUp(
-              from: 20,
-              duration: const Duration(milliseconds: 500),
-              child: Text(
-                'More like this'.toUpperCase(),
-                style: const TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 1.2,
                 ),
               ),
-            ),
-          ),
-        ),
-        // Tab(text: 'More like this'.toUpperCase()),
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
-          sliver: _showRecommendations(),
-        ),
-      ],
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 24.0),
+                sliver: SliverToBoxAdapter(
+                  child: FadeInUp(
+                    from: 20,
+                    duration: const Duration(milliseconds: 500),
+                    child: Text(
+                      'More like this'.toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // Tab(text: 'More like this'.toUpperCase()),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
+                sliver: _showRecommendations(),
+              ),
+            ],
+          );
+        } else if (state is GetMovieDetailsFailure) {
+          return SizedBox(
+            height: 400.0,
+            child: Center(child: Text(state.errMessage)),
+          );
+        } else {
+          return SizedBox(
+            height: 400.0,
+            child: Center(child: Text('There is was an error')),
+          );
+        }
+      },
     );
   }
 

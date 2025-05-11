@@ -14,9 +14,12 @@ class MoviesDetailModel extends MoviesDetailEntity {
   });
 
   factory MoviesDetailModel.fromJson(Map<String, dynamic> json) {
+    var genresFromJson = json["genres"] as List;
+    List<GenresModel> genresList =
+        genresFromJson.map((genres) => GenresModel.fromJson(genres)).toList();
     return MoviesDetailModel(
       backdropPath: json["backdrop_path"],
-      genres: List<GenresModel>.from(json["genres"].map((element) => element)),
+      genres: genresList,
       id: json["id"],
       overview: json["overview"],
       releaseDate: json["release_date"],
