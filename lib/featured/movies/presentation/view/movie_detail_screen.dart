@@ -267,42 +267,72 @@ class MovieDetailContent extends StatelessWidget {
   }
 
   Widget _showRecommendations() {
-    return SliverGrid(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        final recommendation = recommendations[index];
-        return FadeInUp(
-          from: 20,
-          duration: const Duration(milliseconds: 500),
-          child: ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(4.0)),
-            child: CachedNetworkImage(
-              imageUrl: ApiConstance.imageUrl(recommendation.backdropPath),
-              placeholder:
-                  (context, url) => Shimmer.fromColors(
-                    baseColor: Colors.grey[850]!,
-                    highlightColor: Colors.grey[800]!,
-                    child: Container(
-                      height: 170.0,
-                      width: 120.0,
-                      decoration: BoxDecoration(
-                        color: Colors.black,
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                    ),
-                  ),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
-              height: 180.0,
-              fit: BoxFit.cover,
+    return BlocBuilder<GetRecammendationCubit, GetRecammendationState>(
+      builder: (context, state) {
+        if (state is GetRecammendationLoading) {
+          return SliverToBoxAdapter(
+            child: SizedBox(
+              height: 400.0,
+              child: Center(child: CircularProgressIndicator()),
             ),
-          ),
-        );
-      }, childCount: recommendationDummy.length),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        mainAxisSpacing: 8.0,
-        crossAxisSpacing: 8.0,
-        childAspectRatio: 0.7,
-        crossAxisCount: 3,
-      ),
+          );
+        } else if (state is GetRecammendationSuccess) {
+          return SliverGrid(
+            delegate: SliverChildBuilderDelegate((context, index) {
+              final recommendation = state.recammendation[index];
+              return FadeInUp(
+                from: 20,
+                duration: const Duration(milliseconds: 500),
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(4.0)),
+                  child: CachedNetworkImage(
+                    imageUrl: ApiConstance.imageUrl(
+                      recommendation.backdropPath ?? '',
+                    ),
+                    placeholder:
+                        (context, url) => Shimmer.fromColors(
+                          baseColor: Colors.grey[850]!,
+                          highlightColor: Colors.grey[800]!,
+                          child: Container(
+                            height: 170.0,
+                            width: 120.0,
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                          ),
+                        ),
+                    errorWidget:
+                        (context, url, error) => const Icon(Icons.error),
+                    height: 180.0,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              );
+            }, childCount: recommendationDummy.length),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              mainAxisSpacing: 8.0,
+              crossAxisSpacing: 8.0,
+              childAspectRatio: 0.7,
+              crossAxisCount: 3,
+            ),
+          );
+        } else if (state is GetRecammendationFailure) {
+          return SliverToBoxAdapter(
+            child: SizedBox(
+              height: 400.0,
+              child: Center(child: Text(state.errMessage)),
+            ),
+          );
+        } else {
+          return SliverToBoxAdapter(
+            child: SizedBox(
+              height: 400.0,
+              child: Center(child: Text('There is was an error, try again')),
+            ),
+          );
+        }
+      },
     );
   }
 }
