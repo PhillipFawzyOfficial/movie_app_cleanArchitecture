@@ -11,7 +11,7 @@ class GetMovieDetailsCubit extends Cubit<GetMovieDetailsState> {
 
   final GetMovieDetailsUseCase getMovieDetailsUseCase;
 
-  getPlayingNow(GetMovieDetailsParam moviesId) async {
+  getMovieDetails(GetMovieDetailsParam moviesId) async {
     emit(GetMovieDetailsLoading());
     final resutl = await getMovieDetailsUseCase(moviesId);
     resutl.fold(

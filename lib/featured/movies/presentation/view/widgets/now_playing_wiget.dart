@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/network.dart/api_constant.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_playing_now_cubit/get_playing_now_cubit.dart';
+import 'package:movie_app/featured/movies/presentation/view/movie_detail_screen.dart';
 
 class NowPlayingWiget extends StatelessWidget {
   const NowPlayingWiget({super.key});
@@ -31,7 +32,13 @@ class NowPlayingWiget extends StatelessWidget {
                   state.movies.map((item) {
                     return GestureDetector(
                       onTap: () {
-                        /// TODO : NAVIGATE TO MOVIE DETAILS
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => MovieDetailScreen(id: item.id),
+                          ),
+                        );
                       },
                       child: Stack(
                         children: [
