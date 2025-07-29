@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/network.dart/api_constant.dart';
 import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/featured/movies/domain/entities/genres.dart';
-import 'package:movie_app/featured/movies/domain/entities/recammendation_entity.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_movie_details_use_case.dart';
 import 'package:movie_app/featured/movies/domain/use_case/get_recammendation_use_case.dart';
 import 'package:movie_app/featured/movies/presentation/manger/get_movie_details_cubit/get_movie_details_cubit.dart';
@@ -37,22 +36,13 @@ class MovieDetailScreen extends StatelessWidget {
         ),
       ],
 
-      child: Scaffold(
-        body: MovieDetailContent(id: id, recommendations: recommendationDummy),
-      ),
+      child: Scaffold(body: MovieDetailContent()),
     );
   }
 }
 
 class MovieDetailContent extends StatelessWidget {
-  final int id;
-  final List<RecammendationEntity> recommendations;
-
-  const MovieDetailContent({
-    super.key,
-    required this.id,
-    required this.recommendations,
-  });
+  const MovieDetailContent({super.key});
 
   @override
   Widget build(BuildContext context) {

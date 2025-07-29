@@ -13,7 +13,6 @@ class MoviesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ThemeData.dark();
-    return const MaterialApp(home: MainMoviesScreen());
+    return MaterialApp(theme: ThemeData.dark(), home: MainMoviesScreen());
   }
 }
