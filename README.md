@@ -1,16 +1,25 @@
-# movie_app
+# 🎬 Movie App (Flutter)
 
-A new Flutter project.
+A modern **Flutter Movie App** that allows users to explore trending, popular, and top‑rated movies with a clean UI and smooth user experience. Built using **Flutter & Dart** with a scalable architecture.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## ✨ Features
 
-A few resources to get you started if this is your first Flutter project:
+* 🔥 Browse **Trending Movies**
+* ⭐ View **Top Rated** & **Popular Movies**
+* 🔍 Search for movies
+* 🎞 View movie details (overview, rating, release date)
+* 📱 Responsive UI (Android & iOS)
+* ⚡ Clean & maintainable code structure
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠 Tech Stack
+
+* **Flutter**
+* **Dart**
+* **REST API** (TMDB or similar)
+* **HTTP / Dio**
+* **Clean Architecture**
+* **MVVM / Bloc / Cubit** (based on implementation)
